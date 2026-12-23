@@ -1,11 +1,212 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>FLUXXOTRASH V1.0</title>
+<style>
+:root{--bg:#080808;--panel:#151515;--panel2:#202020;--red:#e50914;--red2:#a90009;--white:#f7f7f7;--muted:#aaa;--yellow:#ffd629;--green:#25c46a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#2a080a 0,#090909 42%);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.hidden{display:none!important}.wrap{width:min(100%,760px);margin:auto;padding:18px 14px 100px}
+.brand{font-weight:950;letter-spacing:3px;font-size:25px}.brand span{color:var(--red)}
+.top{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#c9000b,#720008);border:2px solid #050505;border-radius:18px;padding:14px 16px;box-shadow:5px 6px 0 #000;position:sticky;top:8px;z-index:5}
+.iconbtn{background:#f5f5f5;color:#111;border:2px solid #050505;border-radius:12px;padding:10px 13px;font-weight:900}
+.pill{display:inline-block;background:var(--yellow);color:#111;border:2px solid #050505;border-radius:8px;padding:5px 10px;font-weight:900;font-size:12px;letter-spacing:1px}
+.card{background:linear-gradient(145deg,#1d1d1d,#111);border:1px solid #444;border-radius:18px;padding:18px;margin:16px 0;box-shadow:4px 5px 0 #000}
+.hero{background:linear-gradient(135deg,#c9000b,#510006);border:2px solid #050505}
+h1,h2,h3,p{margin-top:0}h1{font-size:28px;margin-bottom:8px}h2{font-size:20px;letter-spacing:1px}p,.muted{color:var(--muted);line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{background:#242424;border:1px solid #444;border-radius:13px;padding:14px;text-align:center}.stat strong{display:block;font-size:23px;margin:7px 0}.stat small{color:#bbb}
+.btn{display:block;width:100%;padding:14px 16px;border-radius:12px;font-weight:900;letter-spacing:.5px;margin:10px 0;border:2px solid #050505;box-shadow:3px 4px 0 #000;background:var(--red);color:white}.btn.yellow{background:var(--yellow);color:#111}.btn.ghost{background:#292929;border-color:#666;box-shadow:none}.btn.green{background:var(--green);color:#06150c}
+.field{margin:12px 0}.field label{display:block;color:#bbb;font-size:13px;margin-bottom:7px}.field input,.field select{width:100%;padding:14px;background:#090909;border:1px solid #666;border-radius:11px;color:white;outline:none}.field input:focus,.field select:focus{border-color:var(--red)}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),730px);display:flex;justify-content:space-around;background:#c9000b;border:2px solid #050505;border-radius:18px;padding:8px;box-shadow:4px 5px 0 #000;z-index:8}
+.nav button{background:transparent;color:#fff;padding:8px 5px;font-size:11px;font-weight:900}.nav button.active{background:#111;border-radius:10px}
+.drawer{position:fixed;inset:0;background:#000b;z-index:20}.drawerbox{width:min(82%,330px);height:100%;background:#151515;border-right:2px solid var(--red);padding:22px}.drawerbox button{width:100%;text-align:left;background:#242424;color:#fff;padding:14px;margin:6px 0;border-radius:9px}
+.video-placeholder{border-radius:14px;min-height:145px;background:linear-gradient(120deg,#310509,#151515 60%,#4a080d);display:grid;place-items:center;text-align:center;border:1px solid #555;padding:20px}
+a{color:#ff777d}.notice{font-size:12px;color:#aaa}.role{color:var(--yellow);font-weight:900}.payload{background:#222;border:1px solid #555;padding:14px;border-radius:12px;margin:8px 0}.payload button{float:right;background:#333;color:#fff;border:1px solid #888;border-radius:7px;padding:5px 10px}
+#toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:12px 18px;border-radius:10px;z-index:50;box-shadow:0 4px 18px #000;max-width:90%;text-align:center}
+@media(max-width:430px){.brand{font-size:20px}.grid{grid-template-columns:1fr 1fr}.wrap{padding-left:12px;padding-right:12px}.card{padding:15px}}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+<div id="toast" class="hidden"></div>
+<div id="drawer" class="drawer hidden" onclick="closeDrawer(event)"><div class="drawerbox" onclick="event.stopPropagation()">
+  <div class="brand" style="margin-bottom:20px">FLUXXO<span>TRASH</span></div>
+  <button onclick="showPage('home');closeDrawer()">⌂ &nbsp; Dashboard</button>
+  <button onclick="showPage('accounts');closeDrawer()">＋ &nbsp; Bikin Akun</button>
+  <button onclick="showPage('tools');closeDrawer()">⚡ &nbsp; WhatsApp Simulator</button>
+  <button onclick="showPage('group');closeDrawer()">▣ &nbsp; Group Simulator</button>
+  <button onclick="showPage('settings');closeDrawer()">⚙ &nbsp; Pengaturan</button>
+  <button onclick="logout()">↪ &nbsp; Logout</button>
+</div></div>
+
+<section id="auth" class="wrap">
+  <div style="text-align:center;padding:32px 0 16px"><div class="brand">FLUXXO<span>TRASH</span></div><p>PREMIUM DEMO PLATFORM · V1.0</p></div>
+  <div class="card">
+    <div class="pill">WELCOME BACK</div><h1 style="margin-top:16px">Login</h1>
+    <p>Masuk ke dashboard FLUXXOTRASH.</p>
+    <div class="field"><label>Username</label><input id="loginUser" placeholder="Masukkan username" autocomplete="username"></div>
+    <div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="Masukkan password" autocomplete="current-password"></div>
+    <button class="btn" onclick="login()">LOGIN →</button>
+    <button class="btn ghost" onclick="toggleRegister()">Buat akun demo</button>
+    <div id="registerBox" class="hidden">
+      <hr style="border-color:#444;margin:22px 0">
+      <h2>Daftar Akun Demo</h2>
+      <div class="field"><label>Username</label><input id="regUser" placeholder="Username baru"></div>
+      <div class="field"><label>Password</label><input id="regPass" type="password" placeholder="Minimal 4 karakter"></div>
+      <button class="btn yellow" onclick="register()">BUAT AKUN</button>
+    </div>
+    <p class="notice">Mode demo: akun disimpan di browser perangkat ini. Jangan gunakan password asli.</p>
+  </div>
+  <div class="notice" style="text-align:center">Developer: @kmgpppanz · © 2026 FLUXXOTRASH</div>
+</section>
+
+<main id="app" class="hidden">
+  <div class="wrap">
+    <header class="top">
+      <div class="row" style="flex:initial;gap:10px">
+        <button class="iconbtn" onclick="openDrawer()" aria-label="Buka menu">☰</button>
+        <div><div class="brand">FLUXXO<span>TRASH</span></div><span class="pill">V1.0</span></div>
+      </div>
+      <button class="iconbtn" onclick="showPage('settings')">⚙</button>
+    </header>
+
+    <section id="page-home" class="page">
+      <div class="card hero">
+        <div class="pill">DASHBOARD</div>
+        <h1 style="margin-top:15px">Welcome back, <span id="welcomeName">User</span></h1>
+        <p style="color:#eee">Status: <b style="color:#7cffaa">● Online</b> &nbsp; Role: <span class="role" id="welcomeRole">Member</span></p>
+        <div class="grid">
+          <div class="stat"><small>MEMBER</small><strong id="memberCount">1</strong><small>akun demo</small></div>
+          <div class="stat"><small>STATUS</small><strong>Active</strong><small>lokal</small></div>
+        </div>
+      </div>
+      <div class="video-placeholder">
+        <div><div class="brand">FLUXXO<span>TRASH</span></div><p>Video referensi / intro</p><a href="https://vt.tiktok.com/ZSGwBCqGj/" target="_blank" rel="noopener">Buka video TikTok ↗</a></div>
+      </div>
+      <div class="card">
+        <h2>DEVELOPER</h2><div class="row"><b>@kmgpppanz</b><span class="pill">VERIFIED</span></div>
+        <hr style="border-color:#444;margin:16px 0">
+        <h2>PEMILIK</h2><div class="row"><b>@kmgpppanz</b><span class="pill">OWNER</span></div>
+      </div>
+      <div class="grid">
+        <button class="btn" onclick="showPage('tools')">WhatsApp Simulator</button>
+        <button class="btn yellow" onclick="showPage('group')">Group Simulator</button>
+      </div>
+      <div class="card"><h2>DISCLAIMER</h2><p class="notice">FLUXXOTRASH adalah demo antarmuka untuk pembelajaran dan pengujian lokal. Tidak terhubung ke WhatsApp dan tidak melakukan pengiriman, pembekuan, spam, atau pemblokiran akun/grup.</p></div>
+    </section>
+
+    <section id="page-accounts" class="page hidden">
+      <div class="card"><div class="pill">ACCOUNT MANAGEMENT</div><h1 style="margin-top:14px">Bikin Akun FLUXXOTRASH</h1>
+        <div class="field"><label>Username</label><input id="newUser" placeholder="Username akun"></div>
+        <div class="field"><label>Password</label><input id="newPass" type="password" placeholder="Password demo"></div>
+        <div class="field"><label>Durasi akun (hari)</label><input id="duration" type="number" min="1" max="3650" value="30"></div>
+        <div class="field"><label>Role akun</label><select id="newRole"><option>Member</option><option>Reseller</option><option>Admin</option><option>Owner</option><option>VIP</option></select></div>
+        <button class="btn" onclick="createAccount()">CREATE ACCOUNT</button>
+        <p class="notice">Pembuatan role di sini hanya simulasi lokal. Untuk penggunaan nyata, role harus divalidasi oleh backend.</p>
+      </div>
+      <div class="card"><h2>DAFTAR AKUN DI PERANGKAT INI</h2><div id="accountList" class="notice">Belum ada akun tambahan.</div></div>
+    </section>
+
+    <section id="page-tools" class="page hidden">
+      <div class="card"><div class="pill">TOOLS / DEMO 01</div><h1 style="margin-top:14px">WhatsApp UI Simulator</h1>
+        <div class="video-placeholder"><div><b>FLUXXOTRASH</b><p><a href="https://vt.tiktok.com/ZSGwBCqGj/" target="_blank" rel="noopener">Buka video referensi ↗</a></p></div></div>
+        <div class="field"><label>Nomor dummy (bebas, tidak dikirim)</label><input id="dummyNumber" placeholder="Contoh: 08xxxxxxxxxx"></div>
+        <h2>PILIH SIMULASI</h2>
+        <div class="payload"><b>Flash UI Preview</b><button onclick="selectSim('Flash UI Preview')">Pilih</button><p class="notice">Pratinjau animasi tampilan.</p></div>
+        <div class="payload"><b>Freeze UI Preview</b><button onclick="selectSim('Freeze UI Preview')">Pilih</button><p class="notice">Simulasi indikator UI tidak responsif pada panel demo saja.</p></div>
+        <div class="payload"><b>Ban Status Simulator</b><button onclick="selectSim('Ban Status Simulator')">Pilih</button><p class="notice">Contoh tampilan status akun, tanpa menghubungi WhatsApp.</p></div>
+        <div class="payload"><b>Delay Maker</b><button onclick="selectSim('Delay Maker')">Pilih</button><p class="notice">Simulasi jeda proses lokal.</p></div>
+        <p>Dipilih: <b id="selectedSim">Belum ada</b></p>
+        <button class="btn" onclick="runSimulation('resultTools')">START SIMULATION</button>
+        <div id="resultTools" class="notice" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="page-group" class="page hidden">
+      <div class="card"><div class="pill">TOOLS / DEMO 02</div><h1 style="margin-top:14px">Group Tools Simulator</h1>
+        <div class="video-placeholder"><div><b>FLUXXOTRASH</b><p><a href="https://vt.tiktok.com/ZSGwBCqGj/" target="_blank" rel="noopener">Buka video referensi ↗</a></p></div></div>
+        <div class="field"><label>Group ID dummy</label><input id="dummyGroup" placeholder="ID grup simulasi"></div>
+        <div class="payload"><b>Freeze UI Preview</b><button onclick="selectGroup('Freeze UI Preview')">Pilih</button></div>
+        <div class="payload"><b>GB Status Simulator</b><button onclick="selectGroup('GB Status Simulator')">Pilih</button></div>
+        <div class="payload"><b>GB Delay Maker</b><button onclick="selectGroup('GB Delay Maker')">Pilih</button></div>
+        <p>Dipilih: <b id="selectedGroup">Belum ada</b></p>
+        <button class="btn" onclick="runSimulation('resultGroup',true)">START SIMULATION</button>
+        <div id="resultGroup" class="notice" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="page-settings" class="page hidden">
+      <div class="card"><div class="pill">SETTINGS</div><h1 style="margin-top:14px">Pengaturan</h1>
+        <p>Username: <b id="settingsUser"></b></p><p>Role: <b id="settingsRole"></b></p>
+        <button class="btn ghost" onclick="toast('Tema dark sudah aktif.')">Dark Mode: ON</button>
+        <button class="btn" onclick="logout()">LOGOUT</button>
+      </div>
+      <div class="card"><h2>ABOUT</h2><p>FLUXXOTRASH V1.0</p><p>Developer & Owner: @kmgpppanz</p></div>
+    </section>
+  </div>
+  <nav class="nav">
+    <button class="active" data-page="home" onclick="showPage('home')">⌂<br>HOME</button>
+    <button data-page="accounts" onclick="showPage('accounts')">＋<br>AKUN</button>
+    <button data-page="tools" onclick="showPage('tools')">◉<br>TOOLS</button>
+    <button data-page="group" onclick="showPage('group')">▣<br>GROUP</button>
+    <button data-page="settings" onclick="showPage('settings')">⚙<br>INFO</button>
+  </nav>
+</main>
+<script>
+const KEY='fluxxotrash_demo_users_v1';
+let current=null, selected='Belum ada', selectedGroup='Belum ada';
+function getUsers(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function saveUsers(users){localStorage.setItem(KEY,JSON.stringify(users))}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2400)}
+function toggleRegister(){document.getElementById('registerBox').classList.toggle('hidden')}
+function register(){
+ const u=document.getElementById('regUser').value.trim(),p=document.getElementById('regPass').value;
+ if(u.length<3||p.length<4)return toast('Username minimal 3 karakter dan password minimal 4 karakter.');
+ const users=getUsers();if(users.some(x=>x.username.toLowerCase()===u.toLowerCase()))return toast('Username sudah digunakan.');
+ users.push({username:u,password:p,role:'Member',expires:Date.now()+30*86400000});saveUsers(users);toast('Akun demo berhasil dibuat. Silakan login.');
+ document.getElementById('loginUser').value=u;document.getElementById('registerBox').classList.add('hidden');
+}
+function login(){
+ const u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value;
+ const user=getUsers().find(x=>x.username===u&&x.password===p);
+ if(!user)return toast('Login gagal. Periksa akun demo atau buat akun baru.');
+ if(user.expires<Date.now())return toast('Masa aktif akun demo sudah berakhir.');
+ current=user;document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');refresh();
+}
+function createAccount(){
+ const u=document.getElementById('newUser').value.trim(),p=document.getElementById('newPass').value,d=Number(document.getElementById('duration').value),r=document.getElementById('newRole').value;
+ if(!u||p.length<4||!Number.isFinite(d)||d<1||d>3650)return toast('Isi data dengan benar. Durasi 1–3650 hari.');
+ if(!current||!['Admin','Owner'].includes(current.role))return toast('Hanya role Admin/Owner demo yang dapat membuat akun.');
+ const users=getUsers();if(users.some(x=>x.username.toLowerCase()===u.toLowerCase()))return toast('Username sudah ada.');
+ users.push({username:u,password:p,role:r,expires:Date.now()+d*86400000});saveUsers(users);refreshAccounts();document.getElementById('newUser').value='';document.getElementById('newPass').value='';toast('Akun demo berhasil dibuat.');
+}
+function refresh(){
+ document.getElementById('welcomeName').textContent=current.username;document.getElementById('welcomeRole').textContent=current.role;
+ document.getElementById('settingsUser').textContent=current.username;document.getElementById('settingsRole').textContent=current.role;
+ document.getElementById('memberCount').textContent=getUsers().length;refreshAccounts();
+}
+function refreshAccounts(){
+ const list=document.getElementById('accountList');if(!list)return;
+ const users=getUsers();list.innerHTML=users.length?users.map(x=>`<div class="payload"><b>${escapeHtml(x.username)}</b> · ${escapeHtml(x.role)}<br><small>${x.expires>Date.now()?'Aktif':'Kedaluwarsa'}</small></div>`).join(''):'Belum ada akun tambahan.';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(name){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+name).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));if(name==='accounts')refreshAccounts();window.scrollTo(0,0)}
+function openDrawer(){document.getElementById('drawer').classList.remove('hidden')}
+function closeDrawer(e){if(!e||e.target.id==='drawer')document.getElementById('drawer').classList.add('hidden')}
+function logout(){current=null;document.getElementById('app').classList.add('hidden');document.getElementById('auth').classList.remove('hidden');document.getElementById('loginPass').value='';closeDrawer();toast('Berhasil logout.')}
+function selectSim(s){selected=s;document.getElementById('selectedSim').textContent=s}
+function selectGroup(s){selectedGroup=s;document.getElementById('selectedGroup').textContent=s}
+function runSimulation(target,isGroup=false){
+ const id=isGroup?'dummyGroup':'dummyNumber',value=document.getElementById(id).value.trim(),choice=isGroup?selectedGroup:selected;
+ const out=document.getElementById(target);
+ if(!value)return toast(isGroup?'Isi Group ID dummy terlebih dahulu.':'Isi nomor dummy terlebih dahulu.');
+ if(choice==='Belum ada')return toast('Pilih salah satu simulasi.');
+ out.innerHTML='<p>Menyiapkan simulasi lokal...</p><div style="height:10px;background:#333;border-radius:9px;overflow:hidden"><div id="progress" style="height:100%;width:0;background:#e50914;transition:width 1.2s"></div></div>';
+ setTimeout(()=>{const bar=document.getElementById('progress');if(bar)bar.style.width='100%'},30);
+ setTimeout(()=>{out.innerHTML='<p style="color:#7cffaa"><b>✓ SIMULASI SELESAI</b></p><p>Mode: '+escapeHtml(choice)+'</p><p>Target dummy: '+escapeHtml(value)+'</p><p class="notice">Hanya demonstrasi UI lokal. Tidak ada koneksi atau tindakan pada WhatsApp.</p>'},1350);
+}
+</script>
 </body>
 </html>
